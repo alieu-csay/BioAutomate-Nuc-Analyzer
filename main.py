@@ -163,7 +163,7 @@ else:
                 col4.metric("Ambiguous Bases (N)", f"{other_count}")
 
             # ---------------------------------------------------------
-            # NUCLEOTIDE COMPOSITION CHARTS
+            # NUCLEOTIDE COMPOSITION CHART
             # ---------------------------------------------------------
             st.markdown("### 📈 Nucleotide Breakdown")
             
