@@ -1,6 +1,6 @@
 # BioAutomate-Nuc-Analyzer
 
-##Ongoing Project - BioAutoMate
+## Ongoing Project - BioAutoMate
 BioAutomate will be a lightweight web application designed to automate basic bioinformatics sequence analysis. The platform will enable biologists and bioinformaticians to upload nucleotide sequences or paste raw DNA strings and instantly generate key analytical metrics with clear visual representations.
 
 This platform aims to:
