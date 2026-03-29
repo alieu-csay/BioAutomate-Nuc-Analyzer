@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from collections import Counter
+import base64
+import os
 
 # --- PAGE CONFIGURATION ---
 st.set_page_config(page_title="BioAutomate - Sequence Analyzer", layout="wide", page_icon="🧬")
@@ -24,11 +26,23 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --- HEADER ---
-st.markdown("""
-<div style="text-align: center; margin-bottom: 1rem;">
+def get_base64_of_bin_file(bin_file):
+    with open(bin_file, 'rb') as f:
+        data = f.read()
+    return base64.b64encode(data).decode()
+
+img_path = "Bioautomate.png"
+if os.path.exists(img_path):
+    img_base64 = get_base64_of_bin_file(img_path)
+    header_style = f"background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), url('data:image/png;base64,{img_base64}'); background-size: cover; background-position: center; border-radius: 10px; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"
+else:
+    header_style = ""
+
+st.markdown(f"""
+<div style="text-align: center; margin-bottom: 1rem; {header_style}">
     <img src="https://img.icons8.com/color/96/000000/dna-helix.png" width="80" style="vertical-align: middle; margin-right: 10px;">
-    <h1 style="display: inline-block; vertical-align: middle; margin-bottom: 0;">BioAutomate</h1>
-    <p style="font-size: 1.2rem; color: #666; margin-top: 10px;">Your minimalist, all-in-one DNA and RNA sequence composition dashboard.</p>
+    <h1 style="display: inline-block; vertical-align: middle; margin-bottom: 0; color: #111; text-shadow: 2px 2px 4px rgba(255,255,255,0.9);">BioAutomate</h1>
+    <p style="font-size: 1.2rem; color: #222; margin-top: 10px; font-weight: 500; text-shadow: 1px 1px 3px rgba(255,255,255,0.9);">Your minimalist, all-in-one DNA and RNA sequence composition dashboard.</p>
 </div>
 """, unsafe_allow_html=True)
 st.divider()
@@ -37,14 +51,17 @@ st.divider()
 st.subheader("📥 Input Data")
 st.markdown("Choose whether to upload a FASTA file or paste your raw sequence directly.")
 
-input_col1, input_col2 = st.columns(2)
+with st.form("sequence_input_form"):
+    input_col1, input_col2 = st.columns(2)
 
-with input_col1:
-    upload_file = st.file_uploader("Option 1: Upload a FASTA file", type=["fasta", "fa", "txt"])
-    st.info("💡 Ensure your file follows proper FASTA formatting (e.g. sequences starting with '>').")
+    with input_col1:
+        upload_file = st.file_uploader("Option 1: Upload a FASTA file", type=["fasta", "fa", "txt"])
+        st.info("💡 Ensure your file follows proper FASTA formatting (e.g. sequences starting with '>').")
 
-with input_col2:
-    pasted_seq = st.text_area("Option 2: Paste Raw Sequence or FASTA text", height=125, placeholder="ATGCGTGCA...")
+    with input_col2:
+        pasted_seq = st.text_area("Option 2: Paste Raw Sequence or FASTA text", height=125, placeholder="ATGCGTGCA...")
+        
+    submit_button = st.form_submit_button("Run Analysis", use_container_width=True)
 
 st.divider()
 
@@ -58,15 +75,18 @@ elif pasted_seq.strip():
     lines = pasted_seq.strip().split("\n")
 
 if not lines:
+    if submit_button:
+        st.warning("Please upload fasta file or paste a valid sequence first before runing the anaysis.")
+        
     st.markdown("""
     ### Welcome to BioAutomate!
     Please **provide sequence data above to analyze :**
 
-    1. 📊 **Nucleotide Composition & Exact Counts**
-    2. ⚖️ **GC / AT Metrics & Percentages**
+    1. 📊 **Nucleotide Composition and Exact Counts**
+    2. ⚖️ **GC / AT Metrics and Percentages**
     3. 🧩 **Dinucleotide Frequencies** (Pairs like AT, GC, AA)
     4. 🔬 **GC Content Distribution** (Sliding Window throughout the sequence)
-    5. 🔀 **Transcription (RNA) & Reverse Complement Generation**
+    5. 🔀 **Transcription (RNA) and Reverse Complement Generation**
     """)
 else:
     # Parse sequence(s)
