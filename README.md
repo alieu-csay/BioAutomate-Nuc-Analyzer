@@ -9,7 +9,11 @@ BioAutomate is a lightweight web application designed to automate basic bioinfor
 - **Integration:** Make data ready for ML model training.
 - **Scalability:** Serve as a foundation for scaling into more advanced analyses (e.g., k-mer analysis, motif detection, ML, sequence alignment, mutation scanning).
 
-## 🖼️ Example Usage
+###Tools
+- Python: Backend Analysis
+- Streamlit: For web application
+
+## Example Usage
 
 ### Interface
 ![App Interface](images/interface.png)
@@ -17,7 +21,7 @@ BioAutomate is a lightweight web application designed to automate basic bioinfor
 ### Input Examples
 Detailed examples of supported input formats.
 
-| Scenario 1 | Scenario 2 |
+| Input Option 1 | Input Option 2 |
 | :---: | :---: |
 | ![Input Example 1](images/input_1.png) | ![Input Example 2](images/input_2.png) |
 
