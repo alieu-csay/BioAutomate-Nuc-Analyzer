@@ -11,4 +11,4 @@ Provide a beginner-friendly interface for sequence analysis
 
 Make data ready for ML model training
 
-Serve as a foundation for scaling into more advanced Bioinformatics analyses (e.g., k-mer analysis, motif detection, sequence alignment, mutation scanning)
+Serve as a foundation for scaling into more advanced Bioinformatics analyses (e.g., k-mer analysis, motif detection,ML and Deep Learning, sequence alignment, mutation scanning)
